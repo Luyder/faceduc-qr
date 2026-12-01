@@ -119,7 +119,7 @@ body { color: var(--ink); font: 14px/1.45 var(--sans); -webkit-font-smoothing: a
 }
 @keyframes sheet-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .sheet-head { position: relative; background: var(--bg); padding: 20px 56px 18px 22px; border-bottom: 2px solid var(--ac); }
-.sheet-area { margin: 0 0 6px; font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ac); }
+.sheet-area { margin: 0 0 4px; font: italic 500 15px var(--serif); color: var(--ac); }
 .sheet-head h2 { margin: 0; font: italic 600 26px/1.08 var(--serif); letter-spacing: -.015em; }
 .sheet-meta { margin: 8px 0 0; font: italic 500 15px var(--serif); color: var(--ink-2); }
 .sheet-close {
@@ -130,7 +130,7 @@ body { color: var(--ink); font: 14px/1.45 var(--sans); -webkit-font-smoothing: a
 .sheet-body { flex: 1; overflow-y: auto; padding: 18px 22px 26px; font: 400 16.5px/1.6 "Newsreader", Georgia, serif; font-optical-sizing: auto; color: #2a2925; }   /* texto de lectura: serif editorial que acompaña a Gelasio */
 .sheet-body p { margin: 0 0 10px; }
 .sheet-body .muted { color: var(--ink-3); font-style: italic; }
-.sheet-body h4 { margin: 18px 0 8px; font: 600 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.sheet-body h4 { margin: 20px 0 8px; font: italic 600 17px var(--serif); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: baseline; gap: 8px;
