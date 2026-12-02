@@ -66,7 +66,7 @@ window.HUB_CONFIG = {
     { id: "becas", label: "Becas y apoyos financieros", url: "https://apoyofinanciero.uniandes.edu.co/pregrado" },
     { id: "asesoria", label: "Agenda una asesoría por Teams", url: "https://bookings.cloud.microsoft/book/AsesorapersonalizadaFacultaddeEducacin@uniandes.onmicrosoft.com/s/WJrHx-R7akOS25iPDU84FA2" },
     { id: "contacto", label: "Asesoría por WhatsApp", type: "whatsapp", message: "Hola, quiero recibir asesoría sobre la Licenciatura en {programa}.", hidden: true },
-    { id: "cursos", label: "Cursos", url: "https://luyder.github.io/Oferta-Cursos/" },
+    { id: "cursos", label: "Cursos", url: "https://facultad-educacion-uniandes.github.io/oferta-cursos/" },
     { id: "vida", label: "Vida universitaria", url: "https://www.uniandes.edu.co/es/vida-universitaria" },
     { id: "inscripcion", label: "Inscríbete", url: "https://mibanner.uniandes.edu.co/PROD/bwskwalog.P_DispLoginNon" },
     { id: "calendario", label: "Calendario de sesiones", url: "https://calendar.google.com", hidden: true }
