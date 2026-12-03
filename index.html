@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400..700;1,400..700&family=Inter:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/hub.css?v=20261029a">
+  <link rel="stylesheet" href="assets/hub.css?v=20261203b">
   <script src="config.js?v=20261202a"></script>
   <script>
     // ?preview=1 → vista previa dentro del editor: no registra visitas ni abre enlaces
@@ -57,6 +57,18 @@
         <span class="feature-sub" id="featText"></span>
         <span class="feature-more">Conoce más <span class="feature-arrow" aria-hidden="true">→</span></span>
       </span>
+    </a>
+
+    <!-- cursos: botón destacado, en la línea del sello del 66% -->
+    <a class="courses" id="courses" target="_blank" rel="noopener" hidden>
+      <span class="courses-badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><polygon id="coursesShape"/></svg>
+        <span>2027-1</span>
+      </span>
+      <span class="courses-text">
+        <span class="courses-title" id="coursesTitle"></span>
+      </span>
+      <span class="courses-arrow" aria-hidden="true">↗</span>
     </a>
 
     <nav class="links" id="links" aria-label="Enlaces"></nav>
@@ -202,6 +214,10 @@
         moreNav.textContent = "";
         var shown = 0;
         current = program;
+        // «Cursos» sale de la lista y va como botón destacado
+        var all = linkList(C, program), courses = all.filter(function (l) { return l.id === "cursos"; })[0];
+        renderCourses(courses);
+        var rest = function (list) { return list.filter(function (l) { return l.id !== "cursos"; }); };
         if (chooser) {
           programs.forEach(function (p) {
             var a = button({ label: p.name, dot: p.color, ink: N ? N.ink(p.color || "#2347c5", 3) : p.color }, hrefFor(p.id));
@@ -212,10 +228,10 @@
             nav.appendChild(a); shown++;
           });
           // debajo del selector: los enlaces que no dependen de la licenciatura (cita por Teams, becas…)
-          addLinks(moreNav, linkList(C, null));
+          addLinks(moreNav, rest(linkList(C, null)));
           more.hidden = !moreNav.children.length;
         } else {
-          shown = addLinks(nav, linkList(C, program));
+          shown = addLinks(nav, rest(all)) + (courses ? 1 : 0);
           more.hidden = true;
         }
         if (!shown) nav.appendChild(button(FALLBACK));
@@ -280,6 +296,29 @@
           if (window.QRHUB_PREVIEW) { e.preventDefault(); return; }
           if (window.QRHub) QRHub.trackClick({ id: "sello-beca", label: b.label || "Sello beca", url: b.url });
         };
+      }
+
+      // ---------- cursos (botón destacado) ----------
+      (function () {   // roseta de 14 puntas, como el sello
+        var pts = [], n = 14;
+        for (var i = 0; i < n * 2; i++) {
+          var r = i % 2 ? 80 : 99, ang = Math.PI * i / n - Math.PI / 2;
+          pts.push((100 + r * Math.cos(ang)).toFixed(1) + "," + (100 + r * Math.sin(ang)).toFixed(1));
+        }
+        document.getElementById("coursesShape").setAttribute("points", pts.join(" "));
+      })();
+      function renderCourses(l) {
+        var a = document.getElementById("courses");
+        a.hidden = !l;
+        if (!l) return;
+        a.href = l.url;
+        document.getElementById("coursesTitle").textContent = l.label || "Cursos";
+        a.setAttribute("aria-label", (l.label || "Cursos") + " 2027-1");
+        a.onclick = function (e) {
+          if (window.QRHUB_PREVIEW) { e.preventDefault(); return; }
+          if (window.QRHub) QRHub.trackClick(l);
+        };
+        a.onauxclick = function (e) { if (e.button === 1 && window.QRHub && !window.QRHUB_PREVIEW) QRHub.trackClick(l); };
       }
 
       function linkList(C, program) {
